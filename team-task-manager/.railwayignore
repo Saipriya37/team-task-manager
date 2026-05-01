@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+npm-debug.log*
+app.py
+requirements.txt
+database.db
+instance/
+static/
+templates/

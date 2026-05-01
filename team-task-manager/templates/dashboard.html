@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="dashboard">
+
+    <h2>Team Task Manager</h2>
+
+    <a href="/logout" style="color:white;">Logout</a>
+
+    <!-- PROJECT -->
+    {% if role == 'admin' %}
+    <div class="card">
+        <h3>Create Project</h3>
+        <form method="POST" action="/create_project">
+            <input name="name" placeholder="Project name">
+            <button>Create</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- TASK -->
+    <div class="card">
+        <h3>Create Task</h3>
+        <form method="POST" action="/add_task">
+            <input name="title" placeholder="Task">
+
+            <select name="project_id">
+                {% for p in projects %}
+                <option value="{{p.id}}">{{p.name}}</option>
+                {% endfor %}
+            </select>
+
+            <select name="assigned_to">
+                {% for u in users %}
+                <option value="{{u.id}}">{{u.username}}</option>
+                {% endfor %}
+            </select>
+
+            <button>Add Task</button>
+        </form>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="flex">
+        {% for t in tasks %}
+        <div class="card">
+            <h4>{{t.title}}</h4>
+            <p>Status: {{t.status}}</p>
+            <a href="/update_task/{{t.id}}">Mark Done</a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>

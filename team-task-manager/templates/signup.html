@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Signup</h2>
+
+    <form method="POST">
+        <input name="username" placeholder="Username">
+        <input name="password" type="password">
+
+        <select name="role">
+            <option value="admin">Admin</option>
+            <option value="member">Member</option>
+        </select>
+
+        <button>Signup</button>
+    </form>
+</div>
